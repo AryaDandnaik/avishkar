@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register your team for {{ topic }} - Avishkar 2k26 Hackathon">
+    <title>Register - {{ topic }} | Avishkar 2k26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="main-navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <span class="logo-icon">⚡</span>
+                </div>
+                <div class="nav-title-group">
+                    <h1 class="nav-title">Avishkar 2k26 Hackathon</h1>
+                    <span class="nav-subtitle">Innovation • Technology • Impact</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">← Back to Topics</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- REGISTRATION FORM SECTION -->
+    <section class="register-section">
+        <div class="register-container">
+            <!-- Topic Header -->
+            <div class="register-header">
+                <div class="register-badge">Problem Statement</div>
+                <h2 class="register-topic-title">{{ topic }}</h2>
+                <div class="register-meta">
+                    <span class="meta-item">
+                        <span class="meta-icon">👥</span>
+                        {{ remaining }} slots remaining
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-icon">💰</span>
+                        Registration Fee: ₹{{ fee }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="form-card" id="registration-form-card">
+                <form id="registration-form" novalidate>
+                    <input type="hidden" id="form-topic" value="{{ topic }}">
+
+                    <!-- Team Info Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <span class="section-number">01</span>
+                            Team Information
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="team_name" class="form-label">Team Name <span class="required">*</span></label>
+                                <input type="text" id="team_name" name="team_name" class="form-input" placeholder="Enter your team name" required>
+                                <span class="form-error" id="error-team_name"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="college" class="form-label">College Name <span class="required">*</span></label>
+                                <input type="text" id="college" name="college" class="form-input" placeholder="Enter your college name" required>
+                                <span class="form-error" id="error-college"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leader Info Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <span class="section-number">02</span>
+                            Team Leader Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="leader" class="form-label">Team Leader Name <span class="required">*</span></label>
+                                <input type="text" id="leader" name="leader" class="form-input" placeholder="Full name of team leader" required>
+                                <span class="form-error" id="error-leader"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="leader@example.com" required>
+                                <span class="form-error" id="error-email"></span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                                <span class="form-error" id="error-phone"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <span class="section-number">03</span>
+                            Team Members
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="member2" class="form-label">Member 2</label>
+                                <input type="text" id="member2" name="member2" class="form-input" placeholder="Member 2 name">
+                            </div>
+                            <div class="form-group">
+                                <label for="member3" class="form-label">Member 3</label>
+                                <input type="text" id="member3" name="member3" class="form-input" placeholder="Member 3 name">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="member4" class="form-label">Member 4</label>
+                                <input type="text" id="member4" name="member4" class="form-input" placeholder="Member 4 name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="button" id="pay-btn" class="btn-pay" onclick="initiatePayment()">
+                            <span class="btn-pay-icon">🔒</span>
+                            Pay ₹{{ fee }} & Register
+                        </button>
+                        <p class="payment-note">Secured by Razorpay • UPI / Cards / Wallets accepted</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">⚡</span>
+                    <span class="footer-title">Avishkar 2k26</span>
+                </div>
+                <p class="footer-text">© 2026 Avishkar Hackathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        // ─── Form Validation ─────────────────────────────────────────────────
+        function validateForm() {
+            let isValid = true;
+            const fields = [
+                { id: 'team_name', msg: 'Team name is required' },
+                { id: 'college', msg: 'College name is required' },
+                { id: 'leader', msg: 'Team leader name is required' },
+                { id: 'email', msg: 'Valid email is required' },
+                { id: 'phone', msg: 'Valid 10-digit phone number is required' }
+            ];
+
+            // Clear previous errors
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-input').forEach(el => el.classList.remove('input-error'));
+
+            fields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const errorEl = document.getElementById(`error-${field.id}`);
+                let value = input.value.trim();
+
+                if (!value) {
+                    errorEl.textContent = field.msg;
+                    input.classList.add('input-error');
+                    isValid = false;
+                } else if (field.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    errorEl.textContent = 'Please enter a valid email address';
+                    input.classList.add('input-error');
+                    isValid = false;
+                } else if (field.id === 'phone' && !/^[0-9]{10}$/.test(value)) {
+                    errorEl.textContent = 'Please enter a valid 10-digit phone number';
+                    input.classList.add('input-error');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        // ─── Razorpay Payment Flow ───────────────────────────────────────────
+        async function initiatePayment() {
+            if (!validateForm()) {
+                // Scroll to first error
+                const firstError = document.querySelector('.input-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+                return;
+            }
+
+            const payBtn = document.getElementById('pay-btn');
+            payBtn.disabled = true;
+            payBtn.innerHTML = '<span class="btn-spinner"></span> Processing...';
+
+            try {
+                // Step 1: Create order on backend
+                const orderResponse = await fetch('/create_order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const orderData = await orderResponse.json();
+
+                if (!orderData.success) {
+                    throw new Error(orderData.error || 'Failed to create order');
+                }
+
+                // Step 2: Open Razorpay checkout
+                const options = {
+                    key: "{{ razorpay_key }}",
+                    amount: orderData.amount,
+                    currency: orderData.currency,
+                    name: "Avishkar 2k26 Hackathon",
+                    description: "Registration Fee - {{ topic }}",
+                    order_id: orderData.order_id,
+                    handler: async function (response) {
+                        // Step 3: Send payment details + form data to backend
+                        await handlePaymentSuccess(response);
+                    },
+                    prefill: {
+                        name: document.getElementById('leader').value,
+                        email: document.getElementById('email').value,
+                        contact: document.getElementById('phone').value
+                    },
+                    theme: {
+                        color: "#0A2540"
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            payBtn.disabled = false;
+                            payBtn.innerHTML = '<span class="btn-pay-icon">🔒</span> Pay ₹{{ fee }} & Register';
+                        }
+                    },
+                    method: {
+                        upi: true,
+                        card: true,
+                        netbanking: true,
+                        wallet: true
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+                payBtn.disabled = false;
+                payBtn.innerHTML = '<span class="btn-pay-icon">🔒</span> Pay ₹{{ fee }} & Register';
+            }
+        }
+
+        async function handlePaymentSuccess(response) {
+            try {
+                const payload = {
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                    topic: document.getElementById('form-topic').value,
+                    team_name: document.getElementById('team_name').value.trim(),
+                    college: document.getElementById('college').value.trim(),
+                    leader: document.getElementById('leader').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    member2: document.getElementById('member2').value.trim(),
+                    member3: document.getElementById('member3').value.trim(),
+                    member4: document.getElementById('member4').value.trim()
+                };
+
+                const result = await fetch('/payment_success', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await result.json();
+
+                if (data.success) {
+                    window.location.href = '/success';
+                } else {
+                    alert('Registration failed: ' + (data.error || 'Unknown error'));
+                    const payBtn = document.getElementById('pay-btn');
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = '<span class="btn-pay-icon">🔒</span> Pay ₹{{ fee }} & Register';
+                }
+            } catch (error) {
+                alert('Error saving registration: ' + error.message);
+                const payBtn = document.getElementById('pay-btn');
+                payBtn.disabled = false;
+                payBtn.innerHTML = '<span class="btn-pay-icon">🔒</span> Pay ₹{{ fee }} & Register';
+            }
+        }
+
+        // ─── Input animation on focus ────────────────────────────────────────
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+
+</body>
+</html>

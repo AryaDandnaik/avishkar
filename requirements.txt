@@ -1,0 +1,4 @@
+flask
+razorpay
+gspread
+oauth2client

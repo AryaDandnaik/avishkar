@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Avishkar 2k26 Hackathon - Register your team for India's premier hackathon competition. Browse problem statements and secure your slot now.">
+    <title>Avishkar 2k26 Hackathon | Problem Statements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- NAVBAR                                                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <span class="logo-icon">⚡</span>
+                </div>
+                <div class="nav-title-group">
+                    <h1 class="nav-title">Avishkar 2k26 Hackathon</h1>
+                    <span class="nav-subtitle">Innovation • Technology • Impact</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="#topics-section" class="nav-link">Topics</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- HERO SECTION                                                            -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero-section">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Registrations Open
+            </div>
+            <h2 class="hero-title">TOTAL PROBLEM STATEMENTS</h2>
+            <p class="hero-description">Choose your challenge. Build solutions that matter. Transform India's future.</p>
+
+            <div class="stats-container">
+                <div class="stat-card" id="stat-topics">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number">{{ total_topics }}</div>
+                    <div class="stat-label">Total Topics</div>
+                </div>
+                <div class="stat-card" id="stat-fee">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number">₹{{ registration_fee }}</div>
+                    <div class="stat-label">Registration Fee</div>
+                </div>
+                <div class="stat-card" id="stat-teams">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">{{ max_teams }}</div>
+                    <div class="stat-label">Max Teams / Topic</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TOPICS TABLE SECTION                                                    -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="topics-section" id="topics-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Problem Statements</h2>
+                <p class="section-desc">Select a problem statement and register your team to participate</p>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="table-controls" id="table-controls">
+                <div class="control-left">
+                    <label for="entries-select" class="entries-label">Show</label>
+                    <select id="entries-select" class="entries-select">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span class="entries-label">entries</span>
+                </div>
+                <div class="control-right">
+                    <div class="search-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-input" class="search-input" placeholder="Search problem statements..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topics Table -->
+            <div class="table-wrapper">
+                <table class="topics-table" id="topics-table">
+                    <thead>
+                        <tr>
+                            <th class="th-sno">S.No.</th>
+                            <th class="th-title">Problem Statement Title</th>
+                            <th class="th-category">Category</th>
+                            <th class="th-slots">Slots Remaining</th>
+                            <th class="th-action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topics-tbody">
+                        {% for topic in topics %}
+                        <tr class="topic-row {% if topic.is_full %}row-full{% endif %}" data-topic="{{ topic.title }}" data-category="{{ topic.category }}">
+                            <td class="td-sno">{{ topic.id }}</td>
+                            <td class="td-title">
+                                <div class="title-cell">
+                                    <span class="topic-name">{{ topic.title }}</span>
+                                </div>
+                            </td>
+                            <td class="td-category">
+                                <span class="category-badge {% if topic.category == 'Software' %}badge-software{% else %}badge-general{% endif %}">
+                                    {{ topic.category }}
+                                </span>
+                            </td>
+                            <td class="td-slots">
+                                <div class="slots-display">
+                                    <div class="slots-bar">
+                                        <div class="slots-fill" style="width: {{ ((10 - topic.remaining) / 10) * 100 }}%"></div>
+                                    </div>
+                                    <span class="slots-text {% if topic.remaining <= 3 and not topic.is_full %}slots-low{% elif topic.is_full %}slots-none{% endif %}">
+                                        {{ topic.remaining }} / 10
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="td-action">
+                                {% if topic.is_full %}
+                                    <span class="btn-full">
+                                        <span class="full-icon">✖</span> Full
+                                    </span>
+                                {% else %}
+                                    <a href="/register/{{ topic.title }}" class="btn-register" id="register-btn-{{ topic.id }}">
+                                        <span class="register-icon">→</span> Register
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- No results message -->
+            <div class="no-results" id="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <p>No problem statements match your search.</p>
+            </div>
+
+            <!-- Table footer -->
+            <div class="table-footer">
+                <span class="footer-info" id="footer-info">Showing {{ topics|length }} of {{ total_topics }} entries</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- FOOTER                                                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">⚡</span>
+                    <span class="footer-title">Avishkar 2k26</span>
+                </div>
+                <p class="footer-text">© 2026 Avishkar Hackathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- SCRIPTS                                                                 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <script>
+        // ─── Live Search Filter ──────────────────────────────────────────────
+        const searchInput = document.getElementById('search-input');
+        const tbody = document.getElementById('topics-tbody');
+        const noResults = document.getElementById('no-results');
+        const footerInfo = document.getElementById('footer-info');
+        const totalEntries = {{ total_topics }};
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            const rows = tbody.querySelectorAll('.topic-row');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const topicName = row.getAttribute('data-topic').toLowerCase();
+                const category = row.getAttribute('data-category').toLowerCase();
+
+                if (topicName.includes(query) || category.includes(query)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleCount === 0) {
+                noResults.style.display = 'flex';
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            // Update footer info
+            footerInfo.textContent = `Showing ${visibleCount} of ${totalEntries} entries`;
+        });
+
+        // ─── Navbar scroll effect ────────────────────────────────────────────
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('main-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ─── Animate stats on scroll ────────────────────────────────────────
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // ─── Row entrance animation ─────────────────────────────────────────
+        document.querySelectorAll('.topic-row').forEach((row, index) => {
+            row.style.animationDelay = `${index * 0.05}s`;
+        });
+    </script>
+
+</body>
+</html>
