@@ -4,13 +4,15 @@ import gspread
 from oauth2client.service_account import ServiceAccountCredentials
 import json
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 # ─── Razorpay Configuration ───────────────────────────────────────────────────
-# Replace with your actual Razorpay keys
-RAZORPAY_KEY_ID = "YOUR_RAZORPAY_KEY_ID"
-RAZORPAY_KEY_SECRET = "YOUR_RAZORPAY_KEY_SECRET"
+RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "YOUR_RAZORPAY_KEY_ID")
+RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "YOUR_RAZORPAY_KEY_SECRET")
 
 razorpay_client = razorpay.Client(auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET))
 
